@@ -1,3 +1,4 @@
+#!/usr/bin/env node
 import { Server } from '@modelcontextprotocol/sdk/server/index.js';
 import {
   CallToolRequestSchema,
@@ -240,8 +241,8 @@ export class PinchtabMcpServer {
       logger.info(`Started Pinchtab container at ${url}`);
     }
 
-    // Verify connection
-    if (this.pinchtabClient) {
+    // Verify connection (skip if SKIP_HEALTH_CHECK is set)
+    if (this.pinchtabClient && !process.env.SKIP_HEALTH_CHECK) {
       const health = await this.pinchtabClient.health();
       logger.info(`Pinchtab health: ${JSON.stringify(health)}`);
     }
